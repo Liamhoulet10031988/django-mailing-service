@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block title %}Статистика{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Статистика моих рассылок</h1>
+<div class="row g-4">
+    <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h2 class="h5">Всего попыток</h2><p class="display-6">{{ total|default:0 }}</p></div></div></div>
+    <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h2 class="h5">Успешно</h2><p class="display-6">{{ successful|default:0 }}</p></div></div></div>
+    <div class="col-md-4"><div class="card shadow-sm"><div class="card-body"><h2 class="h5">Не успешно</h2><p class="display-6">{{ failed|default:0 }}</p></div></div></div>
+</div>
+{% endblock %}

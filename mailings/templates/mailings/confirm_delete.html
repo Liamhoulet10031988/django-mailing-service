@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Удаление — Сервис рассылок{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1 class="h3">Подтверждение удаления</h1>
+        <p>Удалить объект «{{ object }}»?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button class="btn btn-danger" type="submit">Удалить</button>
+            <a class="btn btn-secondary" href="{% url 'mailings:home' %}">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

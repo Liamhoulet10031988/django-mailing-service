@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Вход{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width: 600px;">
+    <div class="card-body">
+        <h1 class="h3">Вход</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary" type="submit">Войти</button>
+        </form>
+        <a href="{% url 'users:password-reset' %}">Забыли пароль?</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %}Рассылки{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Рассылки</h1>
+    <a class="btn btn-primary" href="{% url 'mailings:mailing-create' %}">Создать</a>
+</div>
+<div class="list-group shadow-sm">
+    {% for mailing in mailings %}
+        <a class="list-group-item list-group-item-action" href="{% url 'mailings:mailing-detail' mailing.pk %}">
+            <strong>{{ mailing.message.subject }}</strong>
+            <span class="badge text-bg-secondary">{{ mailing.status }}</span>
+            {% if not mailing.is_enabled %}<span class="badge text-bg-danger">Отключена</span>{% endif %}
+        </a>
+    {% empty %}
+        <div class="list-group-item">Рассылок пока нет.</div>
+    {% endfor %}
+</div>
+{% endblock %}
