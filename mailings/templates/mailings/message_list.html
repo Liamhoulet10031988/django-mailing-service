@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Сообщения{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Сообщения</h1>
+    <a class="btn btn-primary" href="{% url 'mailings:message-create' %}">Добавить</a>
+</div>
+<div class="list-group shadow-sm">
+    {% for message in mailing_messages %}
+        <a class="list-group-item list-group-item-action" href="{% url 'mailings:message-detail' message.pk %}">
+            {{ message.subject }}
+        </a>
+    {% empty %}
+        <div class="list-group-item">Сообщений пока нет.</div>
+    {% endfor %}
+</div>
+{% endblock %}

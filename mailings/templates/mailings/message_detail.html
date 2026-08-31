@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ object.subject }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1>{{ object.subject }}</h1>
+        <p>{{ object.body|linebreaks }}</p>
+        <a class="btn btn-primary" href="{% url 'mailings:message-update' object.pk %}">Изменить</a>
+        <a class="btn btn-danger" href="{% url 'mailings:message-delete' object.pk %}">Удалить</a>
+    </div>
+</div>
+{% endblock %}

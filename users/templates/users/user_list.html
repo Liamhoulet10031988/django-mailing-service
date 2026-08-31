@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Пользователи{% endblock %}
+
+{% block content %}
+<h1>Пользователи сервиса</h1>
+<div class="list-group shadow-sm">
+    {% for account in users %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+            <span>{{ account.email }} — {% if account.is_active %}активен{% else %}заблокирован{% endif %}</span>
+            {% if account.is_active and account != user %}
+                <form method="post" action="{% url 'users:user-block' account.pk %}">
+                    {% csrf_token %}
+                    <button class="btn btn-sm btn-danger" type="submit">Заблокировать</button>
+                </form>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

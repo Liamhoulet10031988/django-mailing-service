@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Получатели{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Получатели</h1>
+    <a class="btn btn-primary" href="{% url 'mailings:recipient-create' %}">Добавить</a>
+</div>
+<div class="list-group shadow-sm">
+    {% for recipient in recipients %}
+        <a class="list-group-item list-group-item-action" href="{% url 'mailings:recipient-detail' recipient.pk %}">
+            <strong>{{ recipient.full_name }}</strong> — {{ recipient.email }}
+        </a>
+    {% empty %}
+        <div class="list-group-item">Получателей пока нет.</div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Рассылка №{{ object.pk }}{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h1>Рассылка №{{ object.pk }}</h1>
+        <p><strong>Сообщение:</strong> {{ object.message.subject }}</p>
+        <p><strong>Начало:</strong> {{ object.start_time }}</p>
+        <p><strong>Окончание:</strong> {{ object.end_time }}</p>
+        <p><strong>Статус:</strong> {{ object.status }}</p>
+        <p><strong>Включена:</strong> {{ object.is_enabled|yesno:'Да,Нет' }}</p>
+        <p><strong>Владелец:</strong> {{ object.owner.email }}</p>
+        <p><strong>Получатели:</strong></p>
+        <ul>
+            {% for recipient in object.recipients.all %}
+                <li>{{ recipient.full_name }} — {{ recipient.email }}</li>
+            {% empty %}
+                <li>Получатели не выбраны.</li>
+            {% endfor %}
+        </ul>
+
+        {% if object.owner == user %}
+            <form class="d-inline" method="post" action="{% url 'mailings:mailing-send' object.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-success" type="submit">Запустить рассылку</button>
+            </form>
+            <a class="btn btn-primary" href="{% url 'mailings:mailing-update' object.pk %}">Изменить</a>
+            <a class="btn btn-danger" href="{% url 'mailings:mailing-delete' object.pk %}">Удалить</a>
+        {% endif %}
+
+        {% if perms.mailings.disable_mailing and object.is_enabled %}
+            <form class="d-inline" method="post" action="{% url 'mailings:mailing-disable' object.pk %}">
+                {% csrf_token %}
+                <button class="btn btn-warning" type="submit">Отключить</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card shadow-sm mt-4">
+    <div class="card-body">
+        <h2 class="h4">История попыток</h2>
+        <ul class="mb-0">
+            {% for attempt in object.attempts.all %}
+                <li>{{ attempt.attempt_time }} — {{ attempt.status }} — {{ attempt.server_response }}</li>
+            {% empty %}
+                <li>Попыток пока нет.</li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Главная — Сервис рассылок{% endblock %}
+
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+    <h1>Сервис управления рассылками</h1>
+    <p class="lead mb-0">Создавайте получателей, сообщения и запускайте рассылки по требованию.</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Всего рассылок</h2>
+                <p class="display-5 mb-0">{{ mailings_count }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Активных рассылок</h2>
+                <p class="display-5 mb-0">{{ active_mailings_count }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h2 class="h5">Уникальных получателей</h2>
+                <p class="display-5 mb-0">{{ recipients_count }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
